@@ -16,6 +16,7 @@ export default function Menus({ screen, onEnter }: { screen: Screen; onEnter: ()
             <button onClick={onEnter} className="mt-8 rounded-sm bg-[#c99a4b] px-6 py-3 font-semibold text-[#14211c] hover:bg-[#dfb56a] focus-visible:outline-2 focus-visible:outline-white">
               {paused ? 'Resume' : 'Enter the library'}
             </button>
+            <a href="#add" target="_blank" className="ml-4 underline">Add a book</a>
             <p className="mt-8 text-sm leading-7 text-[#f3ead7]/70">
               W A S D to move, mouse to look, Shift to sprint, E to open a shelf, F to search, M to mute, Esc to pause.<br />Needs a keyboard and mouse.
             </p>

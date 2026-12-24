@@ -14,7 +14,7 @@ function paginate(text: string) {
 }
 
 export default function Reader({ book, onBack }: { book: Book; onBack: () => void }) {
-  const url = `/books/${book.file}`
+  const url = book.file?.startsWith('upload-') ? `/api/files/${book.file}` : `/books/${book.file}`
   const isPdf = !!book.file?.toLowerCase().endsWith('.pdf')
   const key = `bookmark:${book.file}`
   const [pages, setPages] = useState<string[] | null>(null)
