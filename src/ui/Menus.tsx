@@ -17,7 +17,7 @@ export default function Menus({ screen, onEnter }: { screen: Screen; onEnter: ()
               {paused ? 'Resume' : 'Enter the library'}
             </button>
             <p className="mt-8 text-sm leading-7 text-[#f3ead7]/70">
-              W A S D to move, mouse to look, Shift to sprint, E to open a shelf, F to search, Esc to pause.<br />Needs a keyboard and mouse.
+              W A S D to move, mouse to look, Shift to sprint, E to open a shelf, F to search, M to mute, Esc to pause.<br />Needs a keyboard and mouse.
             </p>
           </>
         )}

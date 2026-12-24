@@ -1,6 +1,7 @@
 import { useMemo } from 'react'
 import Box from './Box'
 import Bookshelf from './Bookshelf'
+import Outdoors from './Outdoors'
 import Furniture from './Furniture'
 import { ROOM, SHELVES } from './layout'
 import { plankTexture } from './textures'
@@ -29,10 +30,6 @@ export default function Library() {
       ))}
       {[-1, 1].map(side => (
         <group key={side} position={[side * W / 2, 0, 0]}>
-          {/* Glass wall: sky panel behind slim mullions */}
-          <mesh position={[side * 0.05, H / 2, 0]} rotation-y={-side * Math.PI / 2}>
-            <planeGeometry args={[D, H]} /><meshBasicMaterial color="#b9d6ee" />
-          </mesh>
           {Array.from({ length: 13 }, (_, i) => <Box key={i} p={[0, H / 2, -D / 2 + i * 3]} s={[0.16, H, 0.14]} c="#2b302d" />)}
           {[0.35, 4.2, H - 0.15].map(y => <Box key={y} p={[0, y, 0]} s={[0.18, y < 1 ? 0.7 : 0.14, D]} c="#2b302d" />)}
         </group>
@@ -49,6 +46,11 @@ export default function Library() {
       ))}
       {SHELVES.map(s => <Bookshelf key={s.id} {...s} />)}
       <Furniture />
+      <Outdoors />
+      {/* Carpet runner down the central aisle */}
+      <mesh rotation-x={-Math.PI / 2} position-y={0.01} receiveShadow>
+        <planeGeometry args={[4.2, D - 4]} /><meshStandardMaterial color="#6e2b2b" roughness={1} />
+      </mesh>
     </>
   )
 }

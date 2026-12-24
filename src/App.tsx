@@ -6,6 +6,7 @@ import Player from './game/Player'
 import Menus, { type Screen } from './ui/Menus'
 import ShelfProximity from './interaction/ShelfProximity'
 import BookshelfPanel from './ui/BookshelfPanel'
+import { pageSound, startSound } from './audio/sound'
 import SearchPanel, { place, type Target } from './ui/SearchPanel'
 import Waypoint from './world/Waypoint'
 import { useCatalogue } from './api/catalogue'
@@ -14,7 +15,12 @@ import { EYE_HEIGHT, SPAWN } from './world/layout'
 /** Reports ready after a few rendered frames, so shaders and textures are uploaded. */
 function Ready({ onReady }: { onReady: () => void }) {
   const frames = useRef(0)
-  useFrame(() => { if (++frames.current === 3) onReady() })
+  useFrame(({ gl }) => {
+    if (++frames.current !== 3) return
+    // Nothing that casts a shadow moves, so render the shadow map once and reuse it.
+    gl.shadowMap.autoUpdate = false
+    onReady()
+  })
   return null
 }
 
@@ -34,7 +40,7 @@ export default function App() {
       if (screen === 'playing' && e.code === 'KeyF') { e.preventDefault(); reload(); setScreen('search'); document.exitPointerLock() }
       else if (screen === 'search' && e.code === 'Escape') setScreen('paused')
       else if (screen === 'playing' && e.code === 'KeyC') setTarget(null)
-      else if (screen === 'playing' && e.code === 'KeyE' && near && catalogue[near]) { reload(); setScreen('shelf'); document.exitPointerLock() }
+      else if (screen === 'playing' && e.code === 'KeyE' && near && catalogue[near]) { reload(); pageSound(); setScreen('shelf'); document.exitPointerLock() }
       else if (screen === 'shelf' && e.code === 'KeyE') close()
       else if (screen === 'shelf' && e.code === 'Escape') setScreen('paused')
     }
@@ -53,7 +59,7 @@ export default function App() {
           onLock={() => setScreen('playing')} onUnlock={() => setScreen(s => s === 'shelf' || s === 'search' ? s : 'paused')} />
         <Ready onReady={() => setScreen('menu')} />
       </Canvas>
-      {screen !== 'shelf' && screen !== 'search' && <Menus screen={screen} onEnter={() => controls.current?.lock()} />}
+      {screen !== 'shelf' && screen !== 'search' && <Menus screen={screen} onEnter={() => { startSound(); controls.current?.lock() }} />}
       {screen === 'playing' && near && catalogue[near] && (
         <p className="pointer-events-none fixed inset-x-0 bottom-16 mx-auto w-fit rounded-sm bg-[#14211c]/85 px-5 py-3 text-center text-[#f3ead7]">
           Press E to Explore Bookshelf<br /><span className="text-sm text-[#c99a4b]">{catalogue[near].category}</span>

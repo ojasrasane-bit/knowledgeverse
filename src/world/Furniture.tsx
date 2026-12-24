@@ -13,7 +13,6 @@ export default function Furniture() {
             <boxGeometry args={[0.55, 0.12, 0.2]} />
             <meshStandardMaterial color="#1f6b4a" emissive="#2c8a5f" emissiveIntensity={0.6} />
           </mesh>
-          <pointLight position={[0, 1.05, 0]} intensity={2} distance={4} color="#ffcf8a" />
         </group>
       ))}
       {CHAIR_SPOTS.map(c => {

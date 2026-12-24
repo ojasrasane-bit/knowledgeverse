@@ -2,6 +2,7 @@ import { useRef } from 'react'
 import { useFrame } from '@react-three/fiber'
 import { Vector3 } from 'three'
 import { useKeyboard } from './useKeyboard'
+import { footstep } from '../audio/sound'
 import { blocked } from './collision'
 
 const UP = new Vector3(0, 1, 0)
@@ -10,6 +11,8 @@ export default function Player() {
   const keys = useKeyboard()
   const velocity = useRef(new Vector3())
   const forward = useRef(new Vector3()), right = useRef(new Vector3()), wish = useRef(new Vector3())
+
+  const stride = useRef(0)
 
   useFrame(({ camera }, rawDelta) => {
     if (!document.pointerLockElement) { velocity.current.set(0, 0, 0); return }
@@ -26,10 +29,13 @@ export default function Player() {
     velocity.current.lerp(wish.current, 1 - Math.exp(-10 * delta))
     // Each axis is resolved separately so the player slides along surfaces.
     const p = camera.position
+    const oldX = p.x, oldZ = p.z
     const nx = p.x + velocity.current.x * delta
     if (!blocked(nx, p.z)) p.x = nx
     const nz = p.z + velocity.current.z * delta
     if (!blocked(p.x, nz)) p.z = nz
+    stride.current += Math.hypot(p.x - oldX, p.z - oldZ)
+    if (stride.current > 1.4) { stride.current = 0; footstep() }
   })
   return null
 }
