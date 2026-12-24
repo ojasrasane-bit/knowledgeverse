@@ -1,10 +1,17 @@
 import { useState } from 'react'
+import { useFavourites } from './favourites'
 import Reader from './Reader'
 import type { Shelf } from '../api/catalogue'
 
-export default function BookshelfPanel({ shelf, onClose }: { shelf: Shelf; onClose: () => void }) {
-  const [book, setBook] = useState(shelf.books[0])
+export default function BookshelfPanel({ shelf, initialId, onClose }: { shelf: Shelf; initialId?: number; onClose: () => void }) {
+  const [book, setBook] = useState(shelf.books.find(x => x.id === initialId) ?? shelf.books[0])
+  const fav = useFavourites()
   const [reading, setReading] = useState(false)
+  if (!book) return (
+    <div className="fixed inset-0 grid place-items-center bg-[#14211c]/80 text-[#f3ead7]">
+      <button onClick={onClose}>This shelf is empty. Close (E)</button>
+    </div>
+  )
   if (reading) return <Reader book={book} onBack={() => setReading(false)} />
   return (
     <div role="dialog" aria-label={shelf.category} className="fixed inset-0 grid place-items-center bg-[#14211c]/60 p-4">
@@ -25,6 +32,7 @@ export default function BookshelfPanel({ shelf, onClose }: { shelf: Shelf; onClo
             ))}
           </ul>
           <div><h2 className="text-xl">{book.title}</h2><p className="font-semibold">{book.author}</p><p className="mt-3 leading-7">{book.description}</p>
+            <button onClick={() => fav.toggle(book.id)} className="mt-3 block underline">{fav.ids.includes(book.id) ? '★ Favourite' : '☆ Add favourite'}</button>
             {book.file
               ? <button onClick={() => setReading(true)} className="mt-4 rounded-sm bg-[#1f4d3a] px-4 py-2 text-white">Read book</button>
               : <p className="mt-4 text-sm">No file added yet.</p>}

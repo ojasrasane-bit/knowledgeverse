@@ -6,6 +6,8 @@ import Player from './game/Player'
 import Menus, { type Screen } from './ui/Menus'
 import ShelfProximity from './interaction/ShelfProximity'
 import BookshelfPanel from './ui/BookshelfPanel'
+import SearchPanel, { place, type Target } from './ui/SearchPanel'
+import Waypoint from './world/Waypoint'
 import { useCatalogue } from './api/catalogue'
 import { EYE_HEIGHT, SPAWN } from './world/layout'
 
@@ -23,11 +25,16 @@ export default function App() {
 
   const { catalogue, error, reload } = useCatalogue()
 
+  const [target, setTarget] = useState<Target | null>(null)
+
   const close = () => { setScreen('paused'); controls.current?.lock() }
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.repeat) return
-      if (screen === 'playing' && e.code === 'KeyE' && near && catalogue[near]) { reload(); setScreen('shelf'); document.exitPointerLock() }
+      if (screen === 'playing' && e.code === 'KeyF') { e.preventDefault(); reload(); setScreen('search'); document.exitPointerLock() }
+      else if (screen === 'search' && e.code === 'Escape') setScreen('paused')
+      else if (screen === 'playing' && e.code === 'KeyC') setTarget(null)
+      else if (screen === 'playing' && e.code === 'KeyE' && near && catalogue[near]) { reload(); setScreen('shelf'); document.exitPointerLock() }
       else if (screen === 'shelf' && e.code === 'KeyE') close()
       else if (screen === 'shelf' && e.code === 'Escape') setScreen('paused')
     }
@@ -40,18 +47,26 @@ export default function App() {
       <Canvas shadows dpr={[1, 1.5]} camera={{ fov: 70, position: [SPAWN[0], EYE_HEIGHT, SPAWN[1]] }}>
         <Library />
         <Player />
+        {target && <Waypoint shelfId={target.shelfId} />}
         <ShelfProximity onChange={setNear} />
         <PointerLockControls ref={controls} selector="#no-auto-lock"
-          onLock={() => setScreen('playing')} onUnlock={() => setScreen(s => s === 'shelf' ? s : 'paused')} />
+          onLock={() => setScreen('playing')} onUnlock={() => setScreen(s => s === 'shelf' || s === 'search' ? s : 'paused')} />
         <Ready onReady={() => setScreen('menu')} />
       </Canvas>
-      {screen !== 'shelf' && <Menus screen={screen} onEnter={() => controls.current?.lock()} />}
+      {screen !== 'shelf' && screen !== 'search' && <Menus screen={screen} onEnter={() => controls.current?.lock()} />}
       {screen === 'playing' && near && catalogue[near] && (
         <p className="pointer-events-none fixed inset-x-0 bottom-16 mx-auto w-fit rounded-sm bg-[#14211c]/85 px-5 py-3 text-center text-[#f3ead7]">
           Press E to Explore Bookshelf<br /><span className="text-sm text-[#c99a4b]">{catalogue[near].category}</span>
         </p>
       )}
-      {screen === 'shelf' && near && <BookshelfPanel key={near} shelf={catalogue[near]} onClose={close} />}
+      {screen === 'shelf' && near && <BookshelfPanel key={near} shelf={catalogue[near]} initialId={target?.bookId}
+        onClose={() => { if (target?.shelfId === near) setTarget(null); close() }} />}
+      {screen === 'search' && <SearchPanel catalogue={catalogue} onClose={close} onFind={t => { setTarget(t); close() }} />}
+      {screen === 'playing' && target && (
+        <p className="pointer-events-none fixed inset-x-0 top-4 mx-auto w-fit max-w-lg rounded-sm bg-[#14211c]/85 px-4 py-2 text-center text-[#f3ead7]">
+          Follow the orange marker to {target.title}<br /><span className="text-sm">{place(target.shelfId)}. Press C to cancel.</span>
+        </p>
+      )}
       {error && <p className="fixed inset-x-0 top-4 z-20 mx-auto w-fit rounded-sm bg-[#6e2b2b] px-4 py-2 text-white">
         Can’t load books. Start the backend, then <button className="underline" onClick={reload}>try again</button>.
       </p>}
