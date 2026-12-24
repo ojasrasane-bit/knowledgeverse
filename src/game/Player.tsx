@@ -1,0 +1,35 @@
+import { useRef } from 'react'
+import { useFrame } from '@react-three/fiber'
+import { Vector3 } from 'three'
+import { useKeyboard } from './useKeyboard'
+import { blocked } from './collision'
+
+const UP = new Vector3(0, 1, 0)
+
+export default function Player() {
+  const keys = useKeyboard()
+  const velocity = useRef(new Vector3())
+  const forward = useRef(new Vector3()), right = useRef(new Vector3()), wish = useRef(new Vector3())
+
+  useFrame(({ camera }, rawDelta) => {
+    if (!document.pointerLockElement) { velocity.current.set(0, 0, 0); return }
+    const delta = Math.min(rawDelta, 0.05)
+    const k = keys.current
+    const axis = (a: string, b: string) => Number(k.has(a)) - Number(k.has(b))
+    camera.getWorldDirection(forward.current).setY(0).normalize()
+    right.current.crossVectors(forward.current, UP)
+    const speed = k.has('ShiftLeft') || k.has('ShiftRight') ? 6.5 : 3.5
+    wish.current.set(0, 0, 0)
+      .addScaledVector(forward.current, axis('KeyW', 'KeyS'))
+      .addScaledVector(right.current, axis('KeyD', 'KeyA'))
+      .normalize().multiplyScalar(speed)
+    velocity.current.lerp(wish.current, 1 - Math.exp(-10 * delta))
+    // Each axis is resolved separately so the player slides along surfaces.
+    const p = camera.position
+    const nx = p.x + velocity.current.x * delta
+    if (!blocked(nx, p.z)) p.x = nx
+    const nz = p.z + velocity.current.z * delta
+    if (!blocked(p.x, nz)) p.z = nz
+  })
+  return null
+}

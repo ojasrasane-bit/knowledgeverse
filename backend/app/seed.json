@@ -1,0 +1,140 @@
+{
+ "shelf-west-1": {
+  "domain": "Computer Science",
+  "category": "Algorithms and programming",
+  "books": [
+   {
+    "title": "Open Data Structures",
+    "author": "Pat Morin",
+    "description": "Lists, trees, hash tables and graphs, with implementations and analysis."
+   },
+   {
+    "title": "Think Python",
+    "author": "Allen B. Downey",
+    "description": "An introduction to programming that teaches you to think in Python."
+   },
+   {
+    "title": "Eloquent JavaScript",
+    "author": "Marijn Haverbeke",
+    "description": "JavaScript and programming fundamentals, with exercises."
+   }
+  ]
+ },
+ "shelf-east-1": {
+  "domain": "Computer Science",
+  "category": "Networks and machine learning",
+  "books": [
+   {
+    "title": "Computer Networks: A Systems Approach",
+    "author": "Larry Peterson and Bruce Davie",
+    "description": "How networks are designed, layer by layer."
+   },
+   {
+    "title": "Dive into Deep Learning",
+    "author": "Aston Zhang and co-authors",
+    "description": "Deep learning explained with runnable code."
+   }
+  ]
+ },
+ "shelf-west-2": {
+  "domain": "Mathematics",
+  "category": "Geometry and calculus",
+  "books": [
+   {
+    "title": "Elements",
+    "author": "Euclid",
+    "description": "The classic axiomatic treatment of geometry and number."
+   },
+   {
+    "title": "Calculus Made Easy",
+    "author": "Silvanus P. Thompson",
+    "description": "A plain-spoken introduction to calculus, first published in 1910."
+   }
+  ]
+ },
+ "shelf-east-2": {
+  "domain": "Science",
+  "category": "Physics",
+  "books": [
+   {
+    "title": "Opticks",
+    "author": "Isaac Newton",
+    "description": "Experiments on light and colour."
+   },
+   {
+    "title": "Relativity: The Special and General Theory",
+    "author": "Albert Einstein",
+    "description": "Einstein’s own account for general readers."
+   }
+  ]
+ },
+ "shelf-west-3": {
+  "domain": "Business and Economics",
+  "category": "Political economy",
+  "books": [
+   {
+    "title": "The Wealth of Nations",
+    "author": "Adam Smith",
+    "description": "Labour, markets and the sources of national prosperity.",
+    "file": "3300.txt"
+   },
+   {
+    "title": "Principles of Political Economy",
+    "author": "John Stuart Mill",
+    "description": "Production, distribution and the role of government."
+   }
+  ]
+ },
+ "shelf-east-3": {
+  "domain": "Literature",
+  "category": "Novels",
+  "books": [
+   {
+    "title": "Pride and Prejudice",
+    "author": "Jane Austen",
+    "description": "Manners, marriage and first impressions.",
+    "file": "1342.txt"
+   },
+   {
+    "title": "Frankenstein",
+    "author": "Mary Shelley",
+    "description": "A scientist and the being he creates.",
+    "file": "84.txt"
+   }
+  ]
+ },
+ "shelf-west-4": {
+  "domain": "History",
+  "category": "Ancient world",
+  "books": [
+   {
+    "title": "Histories",
+    "author": "Herodotus",
+    "description": "The Greco-Persian wars and the peoples around them.",
+    "file": "2707.txt"
+   },
+   {
+    "title": "The Decline and Fall of the Roman Empire",
+    "author": "Edward Gibbon",
+    "description": "Rome’s long decline, in several volumes."
+   }
+  ]
+ },
+ "shelf-east-4": {
+  "domain": "Health and Biology",
+  "category": "Life and care",
+  "books": [
+   {
+    "title": "On the Origin of Species",
+    "author": "Charles Darwin",
+    "description": "The case for evolution by natural selection.",
+    "file": "1228.txt"
+   },
+   {
+    "title": "Notes on Nursing",
+    "author": "Florence Nightingale",
+    "description": "Practical principles of caring for the sick."
+   }
+  ]
+ }
+}
