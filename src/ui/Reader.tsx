@@ -45,7 +45,10 @@ export default function Reader({ book, onBack }: { book: Book; onBack: () => voi
       </div>
       {missing ? <p className="p-8 text-center">File not found. Put {book.file} in public/books, or run sh get-books.sh.</p>
         : !pages ? <p className="p-8 text-center">Opening…</p>
-        : isPdf ? <iframe title={book.title} src={url} className="flex-1" />
+        : isPdf ? <>
+          <a href={url} target="_blank" className="px-4 pb-2 underline">Open the PDF in a new tab</a>
+          <iframe title={book.title} src={url} className="flex-1" />
+        </>
         : <>
           <div key={current} className="flex-1 overflow-auto px-6">
             <p className="mx-auto max-w-2xl whitespace-pre-wrap font-serif leading-8" style={{ fontSize: size }}>{pages[current]}</p>

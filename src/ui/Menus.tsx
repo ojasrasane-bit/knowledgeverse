@@ -1,3 +1,4 @@
+import { TOUCH } from '../game/touch'
 export type Screen = 'loading' | 'menu' | 'playing' | 'paused' | 'shelf' | 'search'
 
 export default function Menus({ screen, onEnter }: { screen: Screen; onEnter: () => void }) {
@@ -18,8 +19,7 @@ export default function Menus({ screen, onEnter }: { screen: Screen; onEnter: ()
             </button>
             <a href="#add" target="_blank" className="ml-4 underline">Add a book</a>
             <p className="mt-8 text-sm leading-7 text-[#f3ead7]/70">
-              W A S D to move, mouse to look, Shift to sprint, E to open a shelf, F to search, M to mute, Esc to pause.<br />Needs a keyboard and mouse.
-            </p>
+              {TOUCH ? 'Drag on the left to walk and on the right to look around.' : 'W A S D to move, mouse to look, Shift to sprint, E to open a shelf, F to search, M to mute, Esc to pause.'}</p>
           </>
         )}
       </div>
