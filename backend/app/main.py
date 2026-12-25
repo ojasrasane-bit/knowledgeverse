@@ -1,12 +1,24 @@
-from fastapi import Depends, FastAPI, HTTPException
+import os
+from fastapi import Depends, FastAPI, HTTPException, Request
+from fastapi.responses import JSONResponse
 from pydantic import BaseModel, ConfigDict, Field
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 from .database import Base, engine, get_db
 from .models import Book, Bookshelf
+from .uploads import router as uploads
 
 Base.metadata.create_all(engine)
 app = FastAPI(title="Knowledgeverse API")
+app.include_router(uploads)
+
+@app.middleware("http")
+async def read_only(request: Request, call_next):
+    # On the public site, visitors may only submit for review; admin routes need the key.
+    open_path = request.url.path == "/api/submissions" or request.url.path.startswith("/api/admin/")
+    if os.getenv("READ_ONLY") and request.method not in ("GET", "HEAD", "OPTIONS") and not open_path:
+        return JSONResponse({"detail": "Read-only"}, status_code=403)
+    return await call_next(request)
 
 class BookIn(BaseModel):
     title: str = Field(min_length=1)
@@ -52,6 +64,7 @@ def add_book(shelf_id: str, data: BookIn, db: Session = Depends(get_db)):
     db.add(new)
     db.commit()
     return new
+
 @app.delete("/api/books/{book_id}", status_code=204)
 def delete_book(book_id: int, db: Session = Depends(get_db)):
     found = db.get(Book, book_id)
