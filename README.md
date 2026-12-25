@@ -2,7 +2,7 @@
 
 A 3D library you can walk through in the browser. Explore the bookshelves, search for a book, follow a marker to its shelf and read it without leaving the app.
 
-**Live site:** `PASTE-YOUR-STATIC-SITE-LINK-HERE`
+**Live site:** https://knowledgeverse-web.onrender.com/
 
 The free backend sleeps when idle, so the first load can take about a minute.
 
